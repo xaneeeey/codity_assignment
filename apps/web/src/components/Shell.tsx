@@ -3,8 +3,9 @@ import { useAuth } from "../state/auth";
 import { useProject } from "../state/project";
 import { LiveProvider } from "../hooks/live";
 import { useStatsOverview } from "../api/stats";
+import { Onboarding } from "./Onboarding";
 import { PulseBar } from "./PulseBar";
-import { EmptyState, Skeleton } from "./ui";
+import { Skeleton } from "./ui";
 
 const NAV = [
   { to: "/overview", label: "Overview", icon: "M3 13h4v8H3zm7-6h4v14h-4zm7-4h4v18h-4z" },
@@ -76,16 +77,7 @@ export function Shell() {
   }
 
   if (!project) {
-    return (
-      <div className="auth-screen">
-        <div style={{ width: "min(460px, 100%)" }}>
-          <EmptyState
-            title="No project yet"
-            body="Your organization has no projects. Create one from the API or ask an owner to add you to a project."
-          />
-        </div>
-      </div>
-    );
+    return <Onboarding />;
   }
 
   return (

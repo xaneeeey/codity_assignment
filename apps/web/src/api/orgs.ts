@@ -50,6 +50,15 @@ export function useRemoveMember(orgId: string) {
   });
 }
 
+export function useCreateOrg() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: { name: string; slug: string }) =>
+      api<Org>("/orgs", { method: "POST", body: input }),
+    onSuccess: () => void queryClient.invalidateQueries({ queryKey: keys.orgs }),
+  });
+}
+
 export function useCreateProject(orgId: string) {
   const queryClient = useQueryClient();
   return useMutation({
