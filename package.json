@@ -1,0 +1,25 @@
+{
+  "name": "codity-scheduler",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Distributed Job Scheduler — codity.ai assignment",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @scheduler/api --filter @scheduler/worker --filter @scheduler/web dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "db:migrate": "pnpm --filter @scheduler/db migrate",
+    "db:seed": "pnpm --filter @scheduler/db seed"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@11.3.0",
+  "devDependencies": {
+    "@types/node": "^26.1.0",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.9"
+  }
+}

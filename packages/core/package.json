@@ -1,0 +1,23 @@
+{
+  "name": "@scheduler/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@scheduler/contracts": "workspace:*",
+    "@scheduler/db": "workspace:*",
+    "cron-parser": "^5.6.1",
+    "ioredis": "^5.11.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.0"
+  }
+}
