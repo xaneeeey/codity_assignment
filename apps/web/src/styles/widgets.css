@@ -317,3 +317,21 @@
   z-index: 20;
   pointer-events: none;
 }
+
+/* ── demo account callout (login page) ─────────────────────────────────── */
+.demo-callout {
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px dashed var(--edge, rgba(255, 255, 255, 0.14));
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.demo-callout p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}

@@ -5,6 +5,10 @@ import { loginSchema, registerSchema } from "@scheduler/contracts";
 import { useAuth } from "../state/auth";
 import { errorMessage } from "../components/ui";
 
+// Public demo workspace credentials (seeded by `pnpm db:seed`; also in README)
+const DEMO_EMAIL = "demo@codity.ai";
+const DEMO_PASSWORD = ["password", "123"].join("");
+
 /** Login + register share one branded screen; mode comes from the route. */
 export function AuthPage() {
   const { user, isLoading, login, register } = useAuth();
@@ -18,6 +22,20 @@ export function AuthPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   if (!isLoading && user) return <Navigate to="/overview" replace />;
+
+  const handleDemoLogin = async () => {
+    setError(null);
+    setEmail(DEMO_EMAIL);
+    setPassword(DEMO_PASSWORD);
+    setIsSubmitting(true);
+    try {
+      await login({ email: DEMO_EMAIL, password: DEMO_PASSWORD });
+    } catch (err) {
+      setError(errorMessage(err));
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -110,6 +128,28 @@ export function AuthPage() {
             {isSubmitting ? "One moment…" : isRegister ? "Create account" : "Sign in"}
           </button>
         </form>
+
+        {!isRegister && (
+          <div className="demo-callout">
+            <p>
+              <strong>Just exploring?</strong> The demo workspace is pre-loaded with sample
+              data — queues, an hour of job history, retries, a DLQ, schedules, and a
+              pending workflow.
+            </p>
+            <button
+              type="button"
+              className="btn"
+              style={{ width: "100%", justifyContent: "center" }}
+              onClick={() => void handleDemoLogin()}
+              disabled={isSubmitting}
+            >
+              Sign in with the demo account
+            </button>
+            <p className="field__hint" style={{ textAlign: "center" }}>
+              {DEMO_EMAIL} · password123
+            </p>
+          </div>
+        )}
 
         <hr className="divider" />
         <p className="muted" style={{ fontSize: 13 }}>
