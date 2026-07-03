@@ -20,12 +20,17 @@
     "@scheduler/core": "workspace:*",
     "@scheduler/db": "workspace:*",
     "argon2": "^0.44.0",
+    "drizzle-orm": "^0.45.2",
     "fastify": "^5.9.0",
+    "fastify-plugin": "^6.0.0",
     "fastify-type-provider-zod": "^7.0.0",
+    "ioredis": "^5.11.1",
     "jose": "^6.2.3",
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@types/node": "^26.1.0"
+    "@types/node": "^26.1.0",
+    "light-my-request": "^6.6.0",
+    "postgres": "^3.4.9"
   }
 }
