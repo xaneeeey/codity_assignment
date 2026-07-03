@@ -80,6 +80,51 @@ export async function registerUser(
   return res;
 }
 
+export interface Tenant {
+  orgId: string;
+  projectId: string;
+  policyId: string;
+  queueId: string;
+}
+
+/** Org → project → retry policy → queue, owned by the user behind `jar`. */
+export async function createTenant(
+  app: FastifyInstance,
+  jar: CookieJar,
+  slug: string,
+): Promise<Tenant> {
+  const inject = authedInject(app, jar);
+  const org = await inject({
+    method: "POST",
+    url: "/api/v1/orgs",
+    payload: { name: `Org ${slug}`, slug },
+  });
+  const orgId = org.json().id as string;
+
+  const project = await inject({
+    method: "POST",
+    url: `/api/v1/orgs/${orgId}/projects`,
+    payload: { name: "App", slug: "app" },
+  });
+  const projectId = project.json().id as string;
+
+  const policy = await inject({
+    method: "POST",
+    url: `/api/v1/projects/${projectId}/retry-policies`,
+    payload: { name: "P", strategy: "fixed", maxRetries: 2, baseDelayMs: 100, maxDelayMs: 100 },
+  });
+  const policyId = policy.json().id as string;
+
+  const queue = await inject({
+    method: "POST",
+    url: `/api/v1/projects/${projectId}/queues`,
+    payload: { name: "default", retryPolicyId: policyId },
+  });
+  const queueId = queue.json().id as string;
+
+  return { orgId, projectId, policyId, queueId };
+}
+
 export function authedInject(app: FastifyInstance, jar: CookieJar) {
   return async (opts: {
     method: "GET" | "POST" | "PATCH" | "DELETE";

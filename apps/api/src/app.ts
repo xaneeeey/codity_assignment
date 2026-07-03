@@ -1,6 +1,7 @@
 import cookie from "@fastify/cookie";
 import cors from "@fastify/cors";
 import rateLimit from "@fastify/rate-limit";
+import websocket from "@fastify/websocket";
 import swagger from "@fastify/swagger";
 import swaggerUi from "@fastify/swagger-ui";
 import Fastify from "fastify";
@@ -16,10 +17,16 @@ import type { ApiConfig } from "./config.js";
 import { registerErrorHandler } from "./lib/errors.js";
 import { createTokenService, type TokenService } from "./lib/tokens.js";
 import { authPlugin } from "./plugins/auth.js";
+import { wsPlugin } from "./plugins/ws.js";
 import { authRoutes } from "./routes/auth.js";
+import { dlqRoutes } from "./routes/dlq.js";
+import { jobRoutes } from "./routes/jobs.js";
 import { orgRoutes } from "./routes/orgs.js";
 import { projectRoutes } from "./routes/projects.js";
 import { queueRoutes } from "./routes/queues.js";
+import { scheduleRoutes } from "./routes/schedules.js";
+import { statsRoutes } from "./routes/stats.js";
+import { workerRoutes } from "./routes/workers.js";
 
 declare module "fastify" {
   interface FastifyInstance {
@@ -51,6 +58,7 @@ export async function buildApp(config: ApiConfig) {
   });
 
   await app.register(cookie);
+  await app.register(websocket);
   await app.register(cors, {
     origin: config.WEB_ORIGIN,
     credentials: true,
@@ -98,6 +106,12 @@ export async function buildApp(config: ApiConfig) {
   await app.register(orgRoutes, { prefix: "/api/v1/orgs" });
   await app.register(projectRoutes, { prefix: "/api/v1" });
   await app.register(queueRoutes, { prefix: "/api/v1" });
+  await app.register(jobRoutes, { prefix: "/api/v1" });
+  await app.register(scheduleRoutes, { prefix: "/api/v1" });
+  await app.register(workerRoutes, { prefix: "/api/v1" });
+  await app.register(dlqRoutes, { prefix: "/api/v1" });
+  await app.register(statsRoutes, { prefix: "/api/v1" });
+  await app.register(wsPlugin);
 
   return app;
 }
