@@ -1,6 +1,6 @@
 # API
 
-Full endpoint-by-endpoint contract (source of truth for both backend and frontend agents) lives in [`api-contract.md`](./api-contract.md). This page covers conventions, auth, and a live-docs pointer.
+Full endpoint-by-endpoint contract (source of truth for both backend and frontend) lives in [`api-contract.md`](./api-contract.md). This page covers conventions, auth, and a live-docs pointer.
 
 ## Base & conventions
 

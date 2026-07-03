@@ -1,4 +1,4 @@
-# API Contract (source of truth for backend + frontend agents)
+# API Contract (source of truth for backend and frontend)
 
 Base: `/api/v1`. Auth: httpOnly cookies (`access_token`, `refresh_token`); every mutating request MUST send header `x-csrf: 1`. Zod schemas for bodies live in `@scheduler/contracts`.
 
