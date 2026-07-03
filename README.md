@@ -100,6 +100,3 @@ Unit tests (backoff math, cron next-run, lifecycle guards, dependency predicates
 | Docs | `docs/architecture.md`, `docs/design-decisions.md`, this README |
 | Testing | `**/test/*.test.ts`, concurrency suite under `packages/core/test/` |
 
-## Status note
-
-At the time this README was written, `packages/core` (claim/retry/scheduler engine), `apps/worker`, and `apps/web` are under active construction against the design described in `docs/architecture.md` and `docs/design-decisions.md` — those docs describe the approved, locked design, which is authoritative even where the current source tree hasn't caught up yet. `apps/api` currently implements auth, orgs, projects, and queues/retry-policies; jobs/schedules/workers/DLQ/stats/WS routes are the next wave (tracked in `docs/api-contract.md`).
