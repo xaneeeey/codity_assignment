@@ -237,7 +237,7 @@ export function JobDetailPage() {
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           <JsonViewer label="Payload" value={job.payload} defaultOpen />
           <JsonViewer label="Result" value={job.result} />
-          {job.lastError && <JsonViewer label="Last error" value={job.lastError} defaultOpen />}
+          {job.lastError != null ? <JsonViewer label="Last error" value={job.lastError} defaultOpen /> : null}
         </div>
       </section>
 

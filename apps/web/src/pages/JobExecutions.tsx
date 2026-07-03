@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useExecutionLogs } from "../api/jobs";
 import { EmptyState, ExecutionBadge, Skeleton } from "../components/ui";
-import { formatDateTime, formatDuration, shortId } from "../lib/format";
+import { errorSummary, formatDateTime, formatDuration, shortId } from "../lib/format";
 import type { Execution } from "../lib/types";
 
 function LogsViewer({ executionId }: { executionId: string }) {
@@ -58,11 +58,11 @@ function ExecutionCard({ execution }: { execution: Execution }) {
           <span>{formatDuration(execution.durationMs)}</span>
         </div>
       </div>
-      {execution.error && (
+      {execution.error != null ? (
         <p className="mono" style={{ color: "var(--danger)", fontSize: 12.5, marginTop: 8, overflowWrap: "anywhere" }}>
-          {execution.error}
+          {errorSummary(execution.error)}
         </p>
-      )}
+      ) : null}
       <div style={{ marginTop: 10 }}>
         <button
           type="button"

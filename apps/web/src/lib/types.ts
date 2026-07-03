@@ -78,7 +78,7 @@ export interface Job {
   idempotencyKey: string | null;
   lockedBy: string | null;
   leaseExpiresAt: string | null;
-  lastError: string | null;
+  lastError: unknown;
   result: unknown;
   createdAt: string;
   firstClaimedAt: string | null;
@@ -108,7 +108,7 @@ export interface Execution {
   startedAt: string;
   finishedAt: string | null;
   durationMs: number | null;
-  error: string | null;
+  error: unknown;
   result: unknown;
 }
 
@@ -172,7 +172,7 @@ export interface DlqEntry {
   jobId: string;
   queueId: string;
   payload: Record<string, unknown>;
-  error: string | null;
+  error: unknown;
   attempts: number;
   movedAt: string;
   redrivenAt: string | null;

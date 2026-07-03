@@ -5,7 +5,7 @@ import { useProjectId } from "../state/project";
 import { useToast } from "../state/toast";
 import { JsonViewer } from "../components/JsonViewer";
 import { EmptyState, ErrorState, Skeleton, errorMessage } from "../components/ui";
-import { formatDateTime, shortId } from "../lib/format";
+import { errorSummary, formatDateTime, shortId } from "../lib/format";
 import type { DlqEntry } from "../lib/types";
 
 function DlqRow({
@@ -39,7 +39,7 @@ function DlqRow({
         <td className="mono">{entry.jobType}</td>
         <td className="mono muted">{entry.queueName}</td>
         <td className="muted" style={{ maxWidth: 320, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-          {entry.error ?? "—"}
+          {errorSummary(entry.error)}
         </td>
         <td className="num">{entry.attempts}</td>
         <td className="muted mono" style={{ fontSize: 12 }}>{formatDateTime(entry.movedAt)}</td>
@@ -90,7 +90,7 @@ function DlqRow({
                 )}
               </div>
               <JsonViewer label="Payload snapshot" value={entry.payload} defaultOpen />
-              {entry.error && <JsonViewer label="Error" value={entry.error} defaultOpen />}
+              {entry.error != null ? <JsonViewer label="Error" value={entry.error} defaultOpen /> : null}
             </div>
           </td>
         </tr>

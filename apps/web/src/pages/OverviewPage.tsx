@@ -6,7 +6,7 @@ import { useJobsList } from "../api/jobs";
 import { useProjectId } from "../state/project";
 import { ThroughputChart } from "../components/charts";
 import { CardSkeleton, EmptyState, ErrorState, StatusBadge, statusColor } from "../components/ui";
-import { formatCount, formatDuration, formatPercent, shortId, timeAgo } from "../lib/format";
+import { errorSummary, formatCount, formatDuration, formatPercent, shortId, timeAgo } from "../lib/format";
 import { useNow } from "../hooks/useNow";
 import type { StatsOverview } from "../lib/types";
 
@@ -122,7 +122,7 @@ function RecentFailures({ projectId }: { projectId: string }) {
                 <StatusBadge status={job.status} />
               </td>
               <td className="muted" style={{ maxWidth: 340, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                {job.lastError ?? "—"}
+                {errorSummary(job.lastError)}
               </td>
               <td className="muted mono">{timeAgo(job.completedAt ?? job.createdAt, now)}</td>
             </tr>

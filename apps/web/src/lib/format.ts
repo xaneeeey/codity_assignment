@@ -69,3 +69,18 @@ export const jobDurationMs = (job: {
   if (!job.firstClaimedAt || !job.completedAt) return null;
   return new Date(job.completedAt).getTime() - new Date(job.firstClaimedAt).getTime();
 };
+
+/** Human-readable one-liner for a jsonb error value ({name, message}, string, or anything). */
+export const errorSummary = (error: unknown): string => {
+  if (error === null || error === undefined) return "—";
+  if (typeof error === "string") return error;
+  if (typeof error === "object") {
+    const { message, name, code } = error as { message?: unknown; name?: unknown; code?: unknown };
+    if (typeof message === "string") {
+      const prefix = typeof name === "string" && name !== "Error" ? `${name}: ` : "";
+      return `${prefix}${message}`;
+    }
+    if (typeof code === "string") return code;
+  }
+  return JSON.stringify(error);
+};
